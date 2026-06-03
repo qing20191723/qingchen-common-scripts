@@ -1,75 +1,42 @@
 # 清尘常用脚本仓库
 
-这个仓库用于存放我日常会反复使用的小工具、自动化脚本和 ComfyUI 自定义节点。
+这个仓库用于存放我日常会反复使用的小工具和自动化脚本。
 
 ## 仓库内容
 
 | 路径 | 用途 |
 | --- | --- |
-| `ComfyUI-Qingchen-Original-Name-Saver/` | ComfyUI 自定义节点：批量出图时按原图名保存输出图 |
 | `extract_douyin.py` | 从抖音分享页提取无水印视频地址并下载 |
 | `download_douyin_v2.py` | 旧版抖音下载脚本，依赖外部接口，当前仅保留备份 |
 
-## ComfyUI：按原图名保存输出图
+## ComfyUI 节点已拆分
 
-节点包名称：
+ComfyUI 自定义节点已经单独放到独立仓库，避免下载常用脚本时把节点一起下载，也避免下载节点时带上抖音脚本。
 
-```text
-ComfyUI-Qingchen-Original-Name-Saver
-```
-
-节点显示名：
+独立节点仓库：
 
 ```text
-清尘：按原图名保存图像
+https://github.com/qing20191723/ComfyUI-Qingchen-Original-Name-Saver
 ```
 
-用途：在 Easy-Use `For循环` 或其他批量加载原图的工作流中，把第 `0/1/2...` 张输出图保存为对应原图的文件名，例如：
+安装方式：
 
-```text
-1.jpg  -> 1.png
-2.jpg  -> 2.png
-10.jpg -> 10.png
-```
-
-详细接线方法见：
-
-```text
-ComfyUI-Qingchen-Original-Name-Saver/README.md
-```
-
-### 下载与安装
-
-#### 方法一：下载 ZIP
-
-1. 打开仓库页面：`https://github.com/qing20191723/qingchen-common-scripts`
+1. 打开节点仓库页面。
 2. 点击 `Code`。
-3. 点击 `Download ZIP`。
-4. 解压后，把 `ComfyUI-Qingchen-Original-Name-Saver` 文件夹复制到：
+3. 可以直接 `Download ZIP`，也可以用 Git 克隆：
 
-```text
-ComfyUI/custom_nodes/
+```powershell
+cd ComfyUI\custom_nodes
+git clone https://github.com/qing20191723/ComfyUI-Qingchen-Original-Name-Saver.git
 ```
 
-最终路径应类似：
+复制或克隆完成后，最终路径应类似：
 
 ```text
 ComfyUI/custom_nodes/ComfyUI-Qingchen-Original-Name-Saver/__init__.py
 ```
 
-#### 方法二：使用 Git 下载
-
-```powershell
-git clone https://github.com/qing20191723/qingchen-common-scripts.git
-```
-
-然后把仓库里的 `ComfyUI-Qingchen-Original-Name-Saver` 文件夹复制到：
-
-```text
-ComfyUI/custom_nodes/
-```
-
-复制完成后重启 ComfyUI。
+然后重启 ComfyUI。
 
 ## 抖音下载脚本
 
@@ -89,12 +56,4 @@ python extract_douyin.py https://v.douyin.com/示例链接/
 
 ```powershell
 python extract_douyin.py https://v.douyin.com/示例链接/ -o D:\下载
-```
-
-## 测试
-
-运行 ComfyUI 节点测试：
-
-```powershell
-python -m unittest discover -s .\ComfyUI-Qingchen-Original-Name-Saver\tests
 ```
