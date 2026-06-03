@@ -8,7 +8,7 @@
 
 ### 方法一：下载 ZIP
 
-1. 打开仓库页面：`https://github.com/qing20191723/清尘常用脚本仓库`
+1. 打开仓库页面：`https://github.com/qing20191723/qingchen-common-scripts`
 2. 点击 `Code`。
 3. 点击 `Download ZIP`。
 4. 解压后，把 `ComfyUI-Qingchen-Original-Name-Saver` 文件夹复制到：
@@ -26,7 +26,7 @@ ComfyUI/custom_nodes/ComfyUI-Qingchen-Original-Name-Saver/__init__.py
 ### 方法二：使用 Git 下载整个仓库
 
 ```powershell
-git clone https://github.com/qing20191723/清尘常用脚本仓库.git
+git clone https://github.com/qing20191723/qingchen-common-scripts.git
 ```
 
 然后把仓库里的 `ComfyUI-Qingchen-Original-Name-Saver` 文件夹复制到：
