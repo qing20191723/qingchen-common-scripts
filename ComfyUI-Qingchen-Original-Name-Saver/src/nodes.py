@@ -11,7 +11,7 @@ from PIL.PngImagePlugin import PngInfo
 
 try:
     import folder_paths
-except ImportError:  # Allows unit tests outside ComfyUI.
+except ImportError:  # 方便在 ComfyUI 外运行单元测试。
     folder_paths = None
 
 
@@ -35,9 +35,9 @@ def natural_key(value: str) -> list[object]:
 def list_source_images(source_folder: str | Path) -> list[Path]:
     folder = Path(str(source_folder)).expanduser()
     if not folder.exists():
-        raise FileNotFoundError(f"source_folder does not exist: {folder}")
+        raise FileNotFoundError(f"source_folder 不存在：{folder}")
     if not folder.is_dir():
-        raise NotADirectoryError(f"source_folder is not a directory: {folder}")
+        raise NotADirectoryError(f"source_folder 不是文件夹：{folder}")
 
     files = [
         path
@@ -46,7 +46,7 @@ def list_source_images(source_folder: str | Path) -> list[Path]:
     ]
     files.sort(key=lambda path: natural_key(path.name))
     if not files:
-        raise FileNotFoundError(f"No supported image files found in source_folder: {folder}")
+        raise FileNotFoundError(f"source_folder 中没有找到支持的图片文件：{folder}")
     return files
 
 
@@ -55,7 +55,7 @@ def normalized_loop_index(index: int, index_base: str) -> int:
     if index_base == "1-based":
         index -= 1
     if index < 0:
-        raise ValueError(f"Normalized index must be >= 0, got {index}.")
+        raise ValueError(f"归一化后的索引必须 >= 0，当前为 {index}。")
     return index
 
 
@@ -63,9 +63,9 @@ def source_position_for_index(index: int, skip_first: int, interval: int, index_
     skip_first = int(skip_first)
     interval = int(interval)
     if skip_first < 0:
-        raise ValueError("skip_first must be >= 0.")
+        raise ValueError("skip_first 必须 >= 0。")
     if interval < 1:
-        raise ValueError("interval must be >= 1.")
+        raise ValueError("interval 必须 >= 1。")
     return skip_first + normalized_loop_index(index, index_base) * interval
 
 
@@ -84,17 +84,17 @@ def sanitized_subfolder_parts(output_subfolder: str) -> list[str]:
     if not raw:
         return []
     if raw.startswith("/") or raw.startswith("//") or re.match(r"^[A-Za-z]:", raw):
-        raise ValueError("output_subfolder must be relative to the ComfyUI output directory.")
+        raise ValueError("output_subfolder 必须是相对于 ComfyUI 输出目录的路径。")
 
     parts: list[str] = []
     for part in raw.split("/"):
         if not part or part == ".":
             continue
         if part == "..":
-            raise ValueError("output_subfolder cannot contain '..'.")
+            raise ValueError("output_subfolder 不能包含 '..'。")
         cleaned = sanitize_filename_part(part, fallback="")
         if not cleaned:
-            raise ValueError("output_subfolder contains an invalid path segment.")
+            raise ValueError("output_subfolder 包含无效路径片段。")
         parts.append(cleaned)
     return parts
 
@@ -114,7 +114,7 @@ def safe_output_directory(root: Path, output_subfolder: str) -> Path:
     try:
         resolved.relative_to(root)
     except ValueError as exc:
-        raise ValueError("Resolved output path escapes the ComfyUI output directory.") from exc
+        raise ValueError("解析后的输出路径超出了 ComfyUI 输出目录。") from exc
     return resolved
 
 
@@ -123,7 +123,7 @@ def extension_for_format(output_format: str) -> str:
     if fmt == "jpeg":
         return ".jpg"
     if fmt not in {"png", "jpg", "webp"}:
-        raise ValueError(f"Unsupported output_format: {output_format}")
+        raise ValueError(f"不支持的 output_format：{output_format}")
     return f".{fmt}"
 
 
@@ -136,10 +136,10 @@ def next_destination(directory: Path, stem: str, extension: str, collision_polic
         return candidate
     if collision_policy == "error":
         if candidate.exists():
-            raise FileExistsError(f"Output file already exists: {candidate}")
+            raise FileExistsError(f"输出文件已存在：{candidate}")
         return candidate
     if collision_policy != "suffix":
-        raise ValueError(f"Unsupported collision_policy: {collision_policy}")
+        raise ValueError(f"不支持的 collision_policy：{collision_policy}")
 
     if not candidate.exists():
         return candidate
@@ -171,7 +171,7 @@ def tensor_to_pil(image: object) -> Image.Image:
 
     array = np.asarray(array)
     if array.ndim != 3:
-        raise ValueError(f"Expected image with shape [H,W,C], got shape {array.shape}.")
+        raise ValueError(f"图片张量应为 [H,W,C] 形状，当前为 {array.shape}。")
     array = np.nan_to_num(array)
     if array.dtype != np.uint8:
         array = np.clip(array, 0.0, 1.0)
@@ -212,7 +212,7 @@ def save_pil_image(image: Image.Image, destination: Path, output_format: str, me
 
 
 class SaveImageAsOriginalName:
-    CATEGORY = "image/save"
+    CATEGORY = "清尘工具/图像保存"
     FUNCTION = "save_images"
     RETURN_TYPES = ()
     OUTPUT_NODE = True
@@ -265,8 +265,8 @@ class SaveImageAsOriginalName:
             source_position = base_position + batch_offset * int(interval)
             if source_position >= len(source_files):
                 raise IndexError(
-                    f"Source image index {source_position} is out of range for "
-                    f"{len(source_files)} image(s) in {source_folder}."
+                    f"源图索引 {source_position} 超出范围："
+                    f"{source_folder} 中只有 {len(source_files)} 张图片。"
                 )
 
             source_file = source_files[source_position]

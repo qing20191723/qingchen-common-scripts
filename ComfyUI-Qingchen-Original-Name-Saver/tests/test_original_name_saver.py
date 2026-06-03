@@ -11,7 +11,7 @@ import numpy as np
 
 
 PACKAGE_DIR = Path(__file__).resolve().parents[1]
-MODULE_PATH = PACKAGE_DIR / "original_name_saver.py"
+MODULE_PATH = PACKAGE_DIR / "src" / "nodes.py"
 INIT_PATH = PACKAGE_DIR / "__init__.py"
 
 
@@ -113,11 +113,24 @@ class OriginalNameSaverTests(unittest.TestCase):
         sys.modules[spec.name] = package
         spec.loader.exec_module(package)
 
-        self.assertIn("SaveImageAsOriginalName", package.NODE_CLASS_MAPPINGS)
+        self.assertIn("QingchenSaveImageAsOriginalName", package.NODE_CLASS_MAPPINGS)
         self.assertEqual(
-            package.NODE_DISPLAY_NAME_MAPPINGS["SaveImageAsOriginalName"],
-            "Save Image As Original Name",
+            package.NODE_DISPLAY_NAME_MAPPINGS["QingchenSaveImageAsOriginalName"],
+            "清尘：按原图名保存图像",
         )
+
+    def test_package_loads_with_comfyui_style_folder_name(self):
+        spec = importlib.util.spec_from_file_location(
+            "ComfyUI-Qingchen-Original-Name-Saver",
+            INIT_PATH,
+            submodule_search_locations=[str(PACKAGE_DIR)],
+        )
+        package = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        sys.modules[spec.name] = package
+        spec.loader.exec_module(package)
+
+        self.assertIn("QingchenSaveImageAsOriginalName", package.NODE_CLASS_MAPPINGS)
 
 
 if __name__ == "__main__":
