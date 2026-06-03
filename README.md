@@ -1,47 +1,100 @@
-# 抖音视频下载工具
+# 清尘常用脚本仓库
 
-从抖音分享页提取视频地址并下载（无水印）。
+这个仓库用于存放我日常会反复使用的小工具、自动化脚本和 ComfyUI 自定义节点。
 
-## 文件说明
+## 仓库内容
 
-| 文件 | 说明 |
-|------|------|
-| `extract_douyin.py` | ✅ 当前可用 - 从HTML提取play_addr直接下载 |
-| `download_douyin_v2.py` | ⚠️ 已失效 - 依赖外部API |
+| 路径 | 用途 |
+| --- | --- |
+| `ComfyUI-Qingchen-Original-Name-Saver/` | ComfyUI 自定义节点：批量出图时按原图名保存输出图 |
+| `extract_douyin.py` | 从抖音分享页提取无水印视频地址并下载 |
+| `download_douyin_v2.py` | 旧版抖音下载脚本，依赖外部接口，当前仅保留备份 |
 
-## 使用方法
+## ComfyUI：按原图名保存输出图
 
-### 安装依赖
+节点包名称：
 
-```bash
+```text
+ComfyUI-Qingchen-Original-Name-Saver
+```
+
+节点显示名：
+
+```text
+清尘：按原图名保存图像
+```
+
+用途：在 Easy-Use `For循环` 或其他批量加载原图的工作流中，把第 `0/1/2...` 张输出图保存为对应原图的文件名，例如：
+
+```text
+1.jpg  -> 1.png
+2.jpg  -> 2.png
+10.jpg -> 10.png
+```
+
+详细接线方法见：
+
+```text
+ComfyUI-Qingchen-Original-Name-Saver/README.md
+```
+
+### 下载与安装
+
+#### 方法一：下载 ZIP
+
+1. 打开仓库页面：`https://github.com/qing20191723/清尘常用脚本仓库`
+2. 点击 `Code`。
+3. 点击 `Download ZIP`。
+4. 解压后，把 `ComfyUI-Qingchen-Original-Name-Saver` 文件夹复制到：
+
+```text
+ComfyUI/custom_nodes/
+```
+
+最终路径应类似：
+
+```text
+ComfyUI/custom_nodes/ComfyUI-Qingchen-Original-Name-Saver/__init__.py
+```
+
+#### 方法二：使用 Git 下载
+
+```powershell
+git clone https://github.com/qing20191723/清尘常用脚本仓库.git
+```
+
+然后把仓库里的 `ComfyUI-Qingchen-Original-Name-Saver` 文件夹复制到：
+
+```text
+ComfyUI/custom_nodes/
+```
+
+复制完成后重启 ComfyUI。
+
+## 抖音下载脚本
+
+安装依赖：
+
+```powershell
 pip install requests
 ```
 
-### 下载视频
+下载视频：
 
-```bash
-# 使用分享链接
-python extract_douyin.py https://v.douyin.com/Chg8rMhuxGk/
-
-# 指定保存目录
-python extract_douyin.py https://v.douyin.com/Chg8rMhuxGk/ -o D:\下载
+```powershell
+python extract_douyin.py https://v.douyin.com/示例链接/
 ```
 
-### 工作原理
+指定保存目录：
 
-1. 访问抖音分享链接（自动跟随重定向）
-2. 从HTML中用正则提取 `play_addr` 视频地址
-3. 将 `playwm` 替换为 `play`（去除水印）
-4. 直接下载视频文件
+```powershell
+python extract_douyin.py https://v.douyin.com/示例链接/ -o D:\下载
+```
 
-## 注意事项
+## 测试
 
-- 分享链接格式：`https://v.douyin.com/xxxxx/`
-- 视频链接格式：`https://www.douyin.com/video/xxxxxxxxx`
-- 部分视频可能因抖音页面结构变化而提取失败
-- 如遇失败，请提 Issue 反馈
+运行 ComfyUI 节点测试：
 
-## 更新记录
-
-- 2026-04-30: 创建 extract_douyin.py，基于HTML提取play_addr方案
-- 之前的 download_douyin_v2.py 依赖的API已失效
+```powershell
+python -m unittest discover -s .\ComfyUI-Qingchen-Original-Name-Saver\tests
+```
